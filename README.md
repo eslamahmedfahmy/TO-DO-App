@@ -74,7 +74,17 @@ Checked on this branch:
   step would have failed. Moved to Gradle 9.5.0 / AGP 9.3.1 / Kotlin 2.4.20 with the same
   applicationId and namespace.
 
-Not checked on this branch: the app running against Firestore (that needs a Firebase project and
-network), and there are no screenshots yet. `lib/main.dart` calls `Firebase.initializeApp()` with no
-options, and the Firebase project `to-do-route` has no web app registered, so a web build renders
-nothing until a web app is added in the Firebase console and its config is given to the app.
+## No screenshots, and why
+
+**This README includes no screenshots.** The app talks to Firebase, and `lib/main.dart` calls
+`Firebase.initializeApp()` with no options, so a web build has nothing to connect to and renders nothing
+until the Firebase project (`to-do-route`, from `android/app/google-services.json`) has a registered web
+app and the app is given its config. Registering that web app is a Firebase console change, and it was not
+made here, so there is no honest capture to show. Adding it is the one step left:
+
+1. In the Firebase console for `to-do-route`, add a Web app.
+2. Copy its config into the app (`flutterfire configure`, or a small init script in `web/index.html`).
+3. `flutter build web --release` and capture the screens.
+
+Also not checked on this branch: the app running against Firestore, which needs the same project and
+network.
