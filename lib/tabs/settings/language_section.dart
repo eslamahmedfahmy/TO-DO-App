@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:todo_app/my_theme.dart';
 import 'package:todo_app/providers/app_config_provider.dart';
 import 'package:todo_app/tabs/settings/language_bottom_sheet.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:todo_app/l10n/app_localizations.dart';
 
 class LanguageSection extends StatelessWidget {
   const LanguageSection({super.key});

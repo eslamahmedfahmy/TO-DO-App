@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:todo_app/models/task_model.dart';
 import 'package:todo_app/screens/edit_task/widgets/edit_task_body.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:todo_app/l10n/app_localizations.dart';
 
 class EditTaskScreen extends StatelessWidget {
   static String routeName = "edit-task-screen";

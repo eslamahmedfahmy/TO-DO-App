@@ -1,6 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:provider/provider.dart';
 import 'package:todo_app/my_theme.dart';
@@ -8,7 +8,7 @@ import 'package:todo_app/providers/app_config_provider.dart';
 import 'package:todo_app/providers/list_provider.dart';
 import 'package:todo_app/screens/edit_task/edit_task_screen.dart';
 import 'package:todo_app/screens/home/home_screen.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:todo_app/l10n/app_localizations.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

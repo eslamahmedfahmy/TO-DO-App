@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:todo_app/models/task_model.dart';
@@ -6,7 +6,7 @@ import 'package:todo_app/my_theme.dart';
 import 'package:todo_app/providers/app_config_provider.dart';
 import 'package:todo_app/providers/list_provider.dart';
 import 'package:todo_app/screens/home/widgets/custom_text_form_field.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:todo_app/l10n/app_localizations.dart';
 import 'package:top_snackbar_flutter/custom_snack_bar.dart';
 import 'package:top_snackbar_flutter/top_snack_bar.dart';
 
@@ -116,16 +116,16 @@ class _EditTaskBodyState extends State<EditTaskBody> {
               ),
               ElevatedButton(
                 style: ButtonStyle(
-                    padding: const MaterialStatePropertyAll(
+                    padding: const WidgetStatePropertyAll(
                       EdgeInsets.symmetric(
                         horizontal: 50,
                       ),
                     ),
-                    backgroundColor: MaterialStatePropertyAll(
+                    backgroundColor: WidgetStatePropertyAll(
                       MyTheme.primaryColor,
                     ),
                     foregroundColor:
-                        const MaterialStatePropertyAll(Colors.white)),
+                        const WidgetStatePropertyAll(Colors.white)),
                 onPressed: () async {
                   if (_formKey.currentState!.validate()) {
                     widget.taskModel.title = title;
