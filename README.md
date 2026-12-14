@@ -66,6 +66,15 @@ Checked on this branch:
 - `.github/workflows/flutter.yml` runs pub get, analyze, the tests and a debug APK build; the first
   push is its first real run.
 
+- A web target was added (`web/`, from the same Flutter template) so the app can be built and looked at
+  in a browser. The first build failed inside `flutter_slidable` 3.0.0, which uses APIs this Flutter
+  removed (`hashValues`, a `primary` parameter), so the dependency moved to 3.1.x. After that
+  `flutter build web --release` finishes and writes `build/web`.
+- Android was still on the pre-2023 Gradle setup, which current Flutter refuses to build, so CI's APK
+  step would have failed. Moved to Gradle 9.5.0 / AGP 9.3.1 / Kotlin 2.4.20 with the same
+  applicationId and namespace.
+
 Not checked on this branch: the app running against Firestore (that needs a Firebase project and
-network), and the web build, because the project has no `web/` directory. A web build would also
-need a Firebase web app registration, which is a change to the project's Firebase console.
+network), and there are no screenshots yet. `lib/main.dart` calls `Firebase.initializeApp()` with no
+options, and the Firebase project `to-do-route` has no web app registered, so a web build renders
+nothing until a web app is added in the Firebase console and its config is given to the app.
