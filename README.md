@@ -80,6 +80,9 @@ Checked on this branch:
   `cloud_firestore` 4.9.3 declares custom `BuildConfig` fields, which AGP 9 has disabled by default, so the
   Android build failed with "defaultConfig contains custom BuildConfig fields, but the feature is disabled".
   The app's own code needed no change for the bump; analyzer and tests stayed clean.
+- `shared_preferences` moved from 2.2.1 to 2.5.x because `shared_preferences_android` 2.2.1 still registers
+  itself with `PluginRegistry.Registrar`, which the current Android embedding removed, so the APK step failed
+  with "cannot find symbol".
 - `flutter_slidable` moved from 3.0.0 to 3.1.x because 3.0.0 uses APIs this Flutter removed (`hashValues`,
   a `primary` parameter), which broke the web build inside the dependency.
 
