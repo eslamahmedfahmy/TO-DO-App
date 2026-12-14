@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:todo_app/my_theme.dart';
 import 'package:todo_app/providers/app_config_provider.dart';
 
@@ -11,7 +11,7 @@ Container createFloatingActionButton(
       appConfig.isDarkTheme()
           ? const BoxShadow()
           : BoxShadow(
-              color: MyTheme.gradientColor.withOpacity(0.35),
+              color: MyTheme.gradientColor.withValues(alpha: 0.35),
               blurRadius: 7,
             )
     ]),

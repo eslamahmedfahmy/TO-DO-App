@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:todo_app/my_theme.dart';
 import 'package:todo_app/providers/app_config_provider.dart';
@@ -6,7 +6,7 @@ import 'package:todo_app/screens/home/build_floating_action_button.dart';
 import 'package:todo_app/screens/home/widgets/add_task.dart';
 import 'package:todo_app/tabs/settings/settings_list.dart';
 import 'package:todo_app/tabs/taks_list/tasks_list.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:todo_app/l10n/app_localizations.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -46,7 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
           appConfig.isDarkTheme()
               ? const BoxShadow()
               : BoxShadow(
-                  color: MyTheme.gradientColor.withOpacity(0.35),
+                  color: MyTheme.gradientColor.withValues(alpha: 0.35),
                   blurRadius: 7,
                 )
         ]),
