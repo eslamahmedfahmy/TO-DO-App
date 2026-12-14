@@ -78,3 +78,9 @@ flutter_native_splash:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
+
+# win32 5.0.9 (pulled in by path_provider_windows and shared_preferences_windows)
+# uses UnmodifiableUint8ListView, which this Dart SDK removed, so the Android build
+# fails while compiling the Dart code. Let pub pick the newest win32.
+dependency_overrides:
+  win32: ^5.14.0
