@@ -9,8 +9,8 @@ environment:
 
 dependencies:
   top_snackbar_flutter: ^3.1.0
-  firebase_core: ^2.16.0
-  cloud_firestore: ^4.9.2
+  firebase_core: ^4.1.1
+  cloud_firestore: ^6.0.2
   shared_preferences: ^2.2.1
   provider: ^6.0.5
   flutter_slidable: ^3.1.0

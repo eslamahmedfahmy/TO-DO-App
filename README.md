@@ -74,6 +74,15 @@ Checked on this branch:
   step would have failed. Moved to Gradle 9.5.0 / AGP 9.3.1 / Kotlin 2.4.20 with the same
   applicationId and namespace.
 
+## Dependency notes
+
+- `firebase_core` moved from 2.16 to 4.1.1 and `cloud_firestore` from 4.9.2 to 6.0.2. The old
+  `cloud_firestore` 4.9.3 declares custom `BuildConfig` fields, which AGP 9 has disabled by default, so the
+  Android build failed with "defaultConfig contains custom BuildConfig fields, but the feature is disabled".
+  The app's own code needed no change for the bump; analyzer and tests stayed clean.
+- `flutter_slidable` moved from 3.0.0 to 3.1.x because 3.0.0 uses APIs this Flutter removed (`hashValues`,
+  a `primary` parameter), which broke the web build inside the dependency.
+
 ## No screenshots, and why
 
 **This README includes no screenshots.** The app talks to Firebase, and `lib/main.dart` calls
