@@ -86,6 +86,8 @@ Checked on this branch:
 - `win32` is pinned to 5.15.0 in `dependency_overrides`: the 5.0.9 that `path_provider_windows` and
   `shared_preferences_windows` pull in uses `UnmodifiableUint8ListView`, which this Dart SDK removed, and the
   Android build compiles the Dart code, so it failed on a Windows-only package.
+- `flutter_native_splash` moved from 2.3.2 to 2.4.x: 2.3.3 ships an Android library whose AAR metadata does not
+  satisfy the current compile SDK ("20 issues were found when checking AAR metadata"), which failed the APK step.
 - `flutter_slidable` moved from 3.0.0 to 3.1.x because 3.0.0 uses APIs this Flutter removed (`hashValues`,
   a `primary` parameter), which broke the web build inside the dependency.
 
