@@ -27,6 +27,7 @@ dependencies:
   cupertino_icons: ^1.0.2
 
 dev_dependencies:
+  firebase_core_platform_interface: ^8.2.0
   flutter_test:
     sdk: flutter
 

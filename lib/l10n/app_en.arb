@@ -2,7 +2,7 @@
 "to_do_list" : "To Do List",
 "settings" : "Settings",
 "to_do" : "To Do",
-"new_task" : "Add new taks",
+"new_task" : "Add new task",
 "task_title" : "Enter task title",
 "task_description" : "Enter task description",
 "task_title_validation" : "Please enter task title",
@@ -21,5 +21,7 @@
 "add_message" : "Task added successfully",
 "delete_message" : "Task deleted successfully",
 "edit_message" : "Task edited successfully",
-"done_message" : "Congratulations! Task is done"
+"done_message" : "Congratulations! Task is done",
+"no_tasks" : "No tasks for this date",
+"retry_loading_tasks" : "Could not load tasks. Tap to retry."
 }
