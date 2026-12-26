@@ -6,13 +6,6 @@ class ListsProvider with ChangeNotifier {
   List<TaskModel> tasksList = [];
   DateTime selectedDate = DateTime.now();
   Future<void> getAllTasks() async {
-    // var querySnapshot = await FirebaseServices.initCollection()
-    //     .get()
-    //     .timeout(const Duration(milliseconds: 50));
-
-    // tasksList =
-    //     querySnapshot.docs.map((taskSnapshot) => taskSnapshot.data()).toList();
-    // notifyListeners();
     var tasksQuery = await FirebaseServices.getTasksFromFireStore();
     tasksList = tasksQuery.map((taskSnapshot) => taskSnapshot.data()).toList();
     tasksList = tasksList.where((task) {
