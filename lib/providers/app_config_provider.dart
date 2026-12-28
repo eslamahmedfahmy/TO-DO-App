@@ -33,18 +33,18 @@ class AppConfigProvider extends ChangeNotifier {
 
   bool isDarkTheme() => themeMode == "dark";
 
-  initSharedPreferences() async {
+  Future<void> initSharedPreferences() async {
     _prefs = await SharedPreferences.getInstance();
   }
 
-  loadFromSharedPreferences() async {
+  Future<void> loadFromSharedPreferences() async {
     await initSharedPreferences();
     themeMode = _prefs!.getString(themeKey) ?? "dark";
     appLanguage = _prefs!.getString(languageKey) ?? "en";
     notifyListeners();
   }
 
-  saveToSharedPreferences() async {
+  Future<void> saveToSharedPreferences() async {
     await initSharedPreferences();
     await _prefs!.setString(themeKey, themeMode);
     await _prefs!.setString(languageKey, appLanguage);
